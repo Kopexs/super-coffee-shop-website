@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Super Coffee Shop - Waldwick, NJ's favorite breakfast & brunch spot. Famous Taylor ham, egg & cheese sandwiches. Near Waldwick train station.">
+    <meta name="keywords" content="breakfast Waldwick NJ, coffee shop Waldwick, Taylor ham egg cheese, breakfast sandwiches Bergen County, deli Waldwick">
+    <title>Super Coffee Shop | Breakfast & Brunch - Waldwick, NJ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1B4332;
+            --primary-dark: #0D2818;
+            --accent: #D4A017;
+            --accent-warm: #E8B923;
+            --bg-cream: #FFFDF7;
+            --bg-warm: #FFF8E7;
+            --bg-light: #F5F0E8;
+            --text-dark: #1A1A1A;
+            --text-medium: #4A4A4A;
+            --text-light: #7A7A7A;
+            --white: #FFFFFF;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-cream);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary);
+            padding: 0.8rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: var(--accent);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, #2D5A3F 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(212,160,23,0.08) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--text-dark);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .hero .subtitle {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .cta-button.primary {
+            background: var(--accent);
+            color: var(--text-dark);
+            box-shadow: 0 4px 15px rgba(212,160,23,0.4);
+        }
+
+        .cta-button.primary:hover {
+            background: var(--accent-warm);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212,160,23,0.6);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        .divider {
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            margin: 0.8rem auto 2rem;
+            border-radius: 2px;
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .info-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .info-card p, .info-card a {
+            color: var(--text-medium);
+            text-decoration: none;
+        }
+
+        .info-card a:hover {
+            color: var(--primary);
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table td {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #f0e6d8;
+        }
+
+        .hours-table td:first-child {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            color: var(--text-medium);
+        }
+
+        .highlight-box {
+            background: var(--bg-warm);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1rem;
+        }
+
+        .highlight-box p {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background: var(--bg-warm);
+            padding: 4rem 0;
+        }
+
+        .menu-section section {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-category {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .menu-category h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .menu-category ul {
+            list-style: none;
+        }
+
+        .menu-category li {
+            padding: 0.3rem 0;
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .menu-category li::before {
+            content: '•';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--text-medium);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .about-image .big-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-image p {
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+
+        .feature-item span {
+            color: var(--primary);
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: var(--bg-light);
+            padding: 4rem 0;
+        }
+
+        .reviews-section section {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent);
+        }
+
+        .review-card .stars {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .review-card p {
+            color: var(--text-medium);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-card .reviewer {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: var(--bg-warm);
+            padding: 4rem 0;
+        }
+
+        .contact-section section {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e8d5c4;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer .copyright {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                display: block;
+                text-align: center;
+                margin: 0.5rem 0;
+            }
+
+            nav .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+            }
+
+            nav .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">☕ Super Coffee Shop</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge">Waldwick's Favorite Since Day One</span>
+            <h1>Super Coffee Shop</h1>
+            <p class="tagline">Home of the Famous Taylor Ham, Egg & Cheese</p>
+            <p class="subtitle">A beloved Waldwick institution serving up the best breakfast sandwiches in Bergen County. Fast, friendly, and incredibly affordable — just steps from the train station.</p>
+            <div class="cta-buttons">
+                <a href="tel:+120****0735" class="cta-button primary">📞 Call (201) 447-0735</a>
+                <a href="#menu" class="cta-button secondary">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="info">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="divider"></div>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="icon">📍</div>
+                <h3>Location</h3>
+                <p>62 Franklin Turnpike<br>Waldwick, NJ 07463</p>
+                <br>
+                <a href="https://www.google.com/maps/search/?api=1&query=62+Franklin+Turnpike,+Waldwick,+NJ+07463" target="_blank">Get Directions →</a>
+                <div class="highlight-box">
+                    <p>🚂 Just 2 blocks from Waldwick Train Station — perfect for commuters!</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="icon">🕐</div>
+                <h3>Hours</h3>
+                <table class="hours-table">
+                    <tr><td>Monday</td><td>6:00 AM – 5:00 PM</td></tr>
+                    <tr><td>Tuesday</td><td>6:00 AM – 5:00 PM</td></tr>
+                    <tr><td>Wednesday</td><td>6:00 AM – 5:00 PM</td></tr>
+                    <tr><td>Thursday</td><td>6:00 AM – 5:00 PM</td></tr>
+                    <tr><td>Friday</td><td>6:00 AM – 5:00 PM</td></tr>
+                    <tr><td>Saturday</td><td>7:00 AM – 3:00 PM</td></tr>
+                    <tr><td>Sunday</td><td>7:00 AM – 3:00 PM</td></tr>
+                </table>
+            </div>
+            <div class="info-card">
+                <div class="icon">📞</div>
+                <h3>Contact</h3>
+                <p><strong>Phone:</strong> <a href="tel:+120****0735">(201) 447-0735</a></p>
+                <br>
+                <p><strong>Services:</strong></p>
+                <p>✅ Dine-in &nbsp; ✅ Takeout</p>
+                <p>✅ Delivery</p>
+                <br>
+                <div class="highlight-box">
+                    <p>💵 <strong>Cash Only</strong> — please bring cash!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <div class="menu-section" id="menu">
+        <section>
+            <h2 class="section-title">Our Menu</h2>
+            <p class="section-subtitle">Classic breakfast & lunch favorites at unbeatable prices</p>
+            <div class="divider"></div>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <h3>🥪 Breakfast Sandwiches</h3>
+                    <ul>
+                        <li>Taylor Ham, Egg & Cheese</li>
+                        <li>Bacon, Egg & Cheese</li>
+                        <li>Sausage, Egg & Cheese</li>
+                        <li>Egg & Cheese</li>
+                        <li>Western Omelette Sandwich</li>
+                        <li>Hungry Man Special</li>
+                    </ul>
+                </div>
+                <div class="menu-category">
+                    <h3>🍳 From the Griddle</h3>
+                    <ul>
+                        <li>3-Egg Omelettes (any style)</li>
+                        <li>French Toast</li>
+                        <li>Pancakes</li>
+                        <li>Hash Browns</li>
+                        <li>Home Fries</li>
+                        <li>Toast & Bagels</li>
+                    </ul>
+                </div>
+                <div class="menu-category">
+                    <h3>🥤 Beverages</h3>
+                    <ul>
+                        <li>Fresh-Brewed Coffee</li>
+                        <li>Decaf Coffee</li>
+                        <li>Tea</li>
+                        <li>Hot Chocolate</li>
+                        <li>Orange Juice</li>
+                        <li>Bottled Water</li>
+                    </ul>
+                </div>
+                <div class="menu-category">
+                    <h3>🥗 Lunch Favorites</h3>
+                    <ul>
+                        <li>Buffalo Chicken Wrap</li>
+                        <li>Chicken Cutlet Parm Hero</li>
+                        <li>Soup of the Day</li>
+                        <li>Classic Deli Sandwiches</li>
+                        <li>Cheese Steaks</li>
+                        <li>Grilled Chicken Sandwiches</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About Super Coffee Shop</h2>
+                <p>Super Coffee Shop has been a Waldwick staple for decades. Formerly known as Frankie's, the same dedicated owner continues to serve up the same great food that locals have loved for years.</p>
+                <p>We're known for our legendary Taylor ham, egg & cheese sandwiches — fresh, not greasy, and at almost half the price of other spots. Our food comes out almost instantly, making us the perfect stop for commuters and busy families.</p>
+                <p>Located just two blocks from the Waldwick train station, we're your go-to morning pit stop. Whether you're grabbing breakfast on your way to work or picking up lunch for the family, we've got you covered.</p>
+                <div class="features-list">
+                    <div class="feature-item"><span>⚡</span> Food ready instantly</div>
+                    <div class="feature-item"><span>💰</span> Incredibly affordable</div>
+                    <div class="features-item"><span>🚂</span> Near train station</div>
+                    <div class="feature-item"><span>⭐</span> 4.5 stars on Yelp</div>
+                    <div class="feature-item"><span>👨‍👩‍👧</span> Family-run business</div>
+                    <div class="feature-item"><span>☕</span> Great tasting coffee</div>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="big-icon">☕</div>
+                <p>"Great food and even better prices"</p>
+                <br>
+                <p>Breakfast • Lunch • Coffee</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <div class="reviews-section" id="reviews">
+        <section>
+            <h2 class="section-title">What People Say</h2>
+            <p class="section-subtitle">Don't just take our word for it</p>
+            <div class="divider"></div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"There is one thing in this world that it is perfect and it is that sandwich [bacon egg and cheese]. In my opinion, this is the best place to get breakfast in town."</p>
+                <span class="reviewer">— Patrick S.</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"It was fresh and tasty, not greasy like they make it at another sandwich shop nearby, and at almost half the price. Best part is that it's 2 blocks from train station. Super convenient."</p>
+                <span class="reviewer">— Juliana T.</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Love the Taylor Ham Egg and cheese. Great tasting coffee and always a smiling service. Great value and great taste."</p>
+                <span class="reviewer">— PeNa J.</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Got a Taylor ham egg and cheese and it was delicious and it was $3! The prices are insane — great hole in the wall find that you won't be disappointed!"</p>
+                <span class="reviewer">— Chris C.</span>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section" id="contact">
+        <section>
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Have a question or want to place a large order? Give us a call!</p>
+            <div class="divider"></div>
+            <div class="contact-form">
+                <form action="https://formspree.io/f/your-form-id" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Smith" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(201) 555-0123">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Hi! I'd like to ask about..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>☕ Super Coffee Shop</h3>
+            <p>62 Franklin Turnpike, Waldwick, NJ 07463</p>
+            <p>📞 <a href="tel:+120****0735">(201) 447-0735</a></p>
+            <br>
+            <p><strong>Hours:</strong> Mon–Fri 6 AM – 5 PM | Sat–Sun 7 AM – 3 PM</p>
+            <br>
+            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.5);">💵 Cash Only Please</p>
+            <div class="copyright">
+                <p>&copy; 2026 Super Coffee Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
